@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>平台配置 - GolfFlow Admin</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .admin-sidebar {
+      background: #1E293B;
+    }
+
+    .admin-logo span {
+      color: #3B82F6;
+    }
+
+    .admin-menu-active {
+      background: #3B82F6 !important;
+      color: white !important;
+    }
+
+    /* 开关组件 */
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 48px;
+      height: 24px;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: #ccc;
+      transition: .4s;
+      border-radius: 24px;
+    }
+
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 3px;
+      background-color: white;
+      transition: .4s;
+      border-radius: 50%;
+    }
+
+    input:checked+.slider {
+      background-color: #3B82F6;
+    }
+
+    input:checked+.slider:before {
+      transform: translateX(24px);
+    }
+  </style>
+</head>
+
+<body>
+  <div class="admin-container" style="display: flex;">
+    <aside class="sidebar admin-sidebar">
+      <div class="sidebar-logo admin-logo">Golf<span>Flow</span> Admin</div>
+      <ul class="sidebar-menu">
+        <li><a href="admin-dashboard.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="7" height="7"></rect>
+              <rect x="14" y="3" width="7" height="7"></rect>
+              <rect x="14" y="14" width="7" height="7"></rect>
+              <rect x="3" y="14" width="7" height="7"></rect>
+            </svg>平台总览
+          </a></li>
+        <li><a href="admin-audit.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M9 11l3 3L22 4"></path>
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+            </svg>入驻审核
+          </a></li>
+        <li><a href="admin-disputes.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="8" x2="12" y2="12"></line>
+              <line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>争议处理
+          </a></li>
+        <li><a href="admin-settings.html" class="admin-menu-active">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path
+                d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z">
+              </path>
+            </svg>平台配置
+          </a></li>
+        <li><a href="admin-finance.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="12" y1="1" x2="12" y2="23"></line>
+              <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+            </svg>财务对账
+          </a></li>
+      </ul>
+    </aside>
+
+    <div class="main-content">
+      <div class="page-header">
+        <h1 class="page-title">平台配置</h1>
+        <button class="btn btn-primary">保存设置</button>
+      </div>
+
+      <div style="display: grid; gap: 24px;">
+        <!-- 基础费率设置 -->
+        <div style="background: white; border-radius: 16px; padding: 24px; box-shadow: var(--shadow-sm);">
+          <h2 style="font-size: 18px; margin-bottom: 24px; border-bottom: 1px solid #E2E8F0; padding-bottom: 12px;">费率设置
+          </h2>
+          <div style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px;">
+            <div>
+              <label style="display: block; margin-bottom: 8px; font-weight: 500;">平台服务费率 (%)</label>
+              <div style="font-size: 12px; color: var(--text-secondary); margin-bottom: 8px;">针对所有交易收取的平台服务基准费率</div>
+              <input type="number" value="3.5"
+                style="width: 100%; padding: 10px; border: 1px solid #E2E8F0; border-radius: 8px;">
+            </div>
+            <div>
+              <label style="display: block; margin-bottom: 8px; font-weight: 500;">提现手续费 (元/笔)</label>
+              <div style="font-size: 12px; color: var(--text-secondary); margin-bottom: 8px;">商户提现时收取的固定手续费</div>
+              <input type="number" value="2.0"
+                style="width: 100%; padding: 10px; border: 1px solid #E2E8F0; border-radius: 8px;">
+            </div>
+          </div>
+        </div>
+
+        <!-- 运营规则 -->
+        <div style="background: white; border-radius: 16px; padding: 24px; box-shadow: var(--shadow-sm);">
+          <h2 style="font-size: 18px; margin-bottom: 24px; border-bottom: 1px solid #E2E8F0; padding-bottom: 12px;">运营规则
+          </h2>
+
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+            <div>
+              <div style="font-weight: 500; margin-bottom: 4px;">开启新用户注册审核</div>
+              <div style="font-size: 12px; color: var(--text-secondary);">开启后，新注册的 C 端用户需要人工审核才能使用</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox">
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+            <div>
+              <div style="font-weight: 500; margin-bottom: 4px;">开启 B 端商户自动入驻</div>
+              <div style="font-size: 12px; color: var(--text-secondary);">关闭后，所有 B 端入驻申请必须经过管理员人工审核</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox">
+              <span class="slider"></span>
+            </label>
+          </div>
+
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <div>
+              <div style="font-weight: 500; margin-bottom: 4px;">维护模式</div>
+              <div style="font-size: 12px; color: var(--text-secondary);">开启后，除管理员外所有用户无法访问系统</div>
+            </div>
+            <label class="switch">
+              <input type="checkbox">
+              <span class="slider"></span>
+            </label>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</body>
+
+</html>

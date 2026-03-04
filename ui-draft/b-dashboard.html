@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>运营后台 - GolfFlow</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* 角色切换器样式 */
+    .role-switcher {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      margin-bottom: 24px;
+    }
+
+    .role-btn {
+      padding: 8px 16px;
+      border: none;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.7);
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .role-btn:hover {
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .role-btn.active {
+      background: var(--color-accent);
+      color: white;
+    }
+
+    .role-btn svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    /* 权限标识 */
+    .permission-badge {
+      font-size: 10px;
+      padding: 2px 6px;
+      background: rgba(249, 115, 22, 0.2);
+      color: var(--color-accent);
+      border-radius: 4px;
+      margin-left: 8px;
+    }
+
+    /* 隐藏菜单项 */
+    .menu-hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="admin-container" style="display: flex;">
+    <!-- 侧边栏 -->
+    <aside class="sidebar">
+      <div class="sidebar-logo">Golf<span>Flow</span></div>
+
+      <!-- 角色切换器 -->
+      <div class="role-switcher">
+        <button class="role-btn active" onclick="switchRole('course')" id="role-course">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path>
+          </svg>
+          球场
+        </button>
+        <button class="role-btn" onclick="switchRole('event')" id="role-event">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+          </svg>
+          赛事
+        </button>
+      </div>
+
+      <ul class="sidebar-menu">
+        <li><a href="b-dashboard.html" class="active">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="7" height="7"></rect>
+              <rect x="14" y="3" width="7" height="7"></rect>
+              <rect x="14" y="14" width="7" height="7"></rect>
+              <rect x="3" y="14" width="7" height="7"></rect>
+            </svg>
+            数据概览
+          </a></li>
+        <li><a href="b-tournament.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+              <line x1="3" y1="6" x2="21" y2="6"></line>
+            </svg>
+            赛事管理
+          </a></li>
+        <li id="menu-crm"><a href="b-crm.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+            会员管理
+            <span class="permission-badge">球场</span>
+          </a></li>
+        <li><a href="b-caddie.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>
+            球童管理
+          </a></li>
+        <li id="menu-booking"><a href="b-booking.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>
+            预订管理
+            <span class="permission-badge">球场</span>
+          </a></li>
+        <li><a href="b-finance.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="12" y1="1" x2="12" y2="23"></line>
+              <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+            </svg>
+            财务中心
+          </a></li>
+      </ul>
+    </aside>
+
+    <!-- 主内容 -->
+    <div class="main-content">
+      <div class="page-header">
+        <h1 class="page-title">数据概览</h1>
+        <div style="display: flex; gap: 12px; align-items: center;">
+          <span style="color: var(--text-secondary);">2026年1月20日</span>
+          <button class="btn btn-accent">+ 创建赛事</button>
+        </div>
+      </div>
+
+      <!-- 球场方统计卡片 -->
+      <div class="stats-grid" id="stats-course">
+        <div class="stat-card">
+          <div class="label">今日收入</div>
+          <div class="value">¥128,500</div>
+          <div class="trend up">↑ 12.5% 较昨日</div>
+        </div>
+        <div class="stat-card">
+          <div class="label">今日场次</div>
+          <div class="value">86</div>
+          <div class="trend up">↑ 8 较昨日</div>
+        </div>
+        <div class="stat-card">
+          <div class="label">活跃会员</div>
+          <div class="value">1,234</div>
+          <div class="trend up">↑ 3.2%</div>
+        </div>
+        <div class="stat-card">
+          <div class="label">进行中赛事</div>
+          <div class="value">3</div>
+          <div class="trend">共 72 人参赛</div>
+        </div>
+      </div>
+
+      <!-- 赛事方统计卡片 -->
+      <div class="stats-grid" id="stats-event" style="display: none;">
+        <div class="stat-card">
+          <div class="label">本月赛事收入</div>
+          <div class="value">¥86,200</div>
+          <div class="trend up">↑ 18.5%</div>
+        </div>
+        <div class="stat-card">
+          <div class="label">举办赛事数</div>
+          <div class="value">12</div>
+          <div class="trend up">↑ 3 较上月</div>
+        </div>
+        <div class="stat-card">
+          <div class="label">参赛总人次</div>
+          <div class="value">856</div>
+          <div class="trend up">↑ 15.8%</div>
+        </div>
+        <div class="stat-card">
+          <div class="label">平均好评率</div>
+          <div class="value">96%</div>
+          <div class="trend">⭐ 4.8分</div>
+        </div>
+      </div>
+
+      <!-- 今日赛事 -->
+      <div style="background: white; border-radius: 16px; padding: 24px; box-shadow: var(--shadow-sm);">
+        <div style="display: flex; justify-content: space-between; margin-bottom: 16px;">
+          <h2 style="font-size: 18px;">今日赛事</h2>
+          <a href="b-tournament.html" style="color: var(--color-accent); text-decoration: none;">查看全部</a>
+        </div>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>赛事名称</th>
+              <th>时间</th>
+              <th>人数</th>
+              <th>状态</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>2026 新年邀请赛</strong></td>
+              <td>08:00</td>
+              <td>72人</td>
+              <td><span
+                  style="background: #22C55E20; color: #22C55E; padding: 4px 8px; border-radius: 4px; font-size: 12px;">进行中</span>
+              </td>
+              <td><a href="c-leaderboard.html" style="color: var(--color-accent);">查看排行</a></td>
+            </tr>
+            <tr>
+              <td><strong>商会月赛</strong></td>
+              <td>13:30</td>
+              <td>36人</td>
+              <td><span
+                  style="background: #F9731620; color: #F97316; padding: 4px 8px; border-radius: 4px; font-size: 12px;">待开始</span>
+              </td>
+              <td><a href="#" style="color: var(--color-accent);">编辑</a></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function switchRole(role) {
+      // 更新按钮状态
+      document.getElementById('role-course').classList.toggle('active', role === 'course');
+      document.getElementById('role-event').classList.toggle('active', role === 'event');
+
+      // 切换统计卡片
+      document.getElementById('stats-course').style.display = role === 'course' ? 'grid' : 'none';
+      document.getElementById('stats-event').style.display = role === 'event' ? 'grid' : 'none';
+
+      // 切换菜单可见性
+      document.getElementById('menu-crm').classList.toggle('menu-hidden', role === 'event');
+      document.getElementById('menu-booking').classList.toggle('menu-hidden', role === 'event');
+    }
+  </script>
+</body>
+
+</html>

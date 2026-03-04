@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>平台总览 - GolfFlow Admin</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* 平台管理后台特定样式 */
+    .admin-sidebar {
+      background: #1E293B;
+      /* 深蓝色背景 */
+    }
+
+    .admin-logo span {
+      color: #3B82F6;
+      /* 蓝色强调色 */
+    }
+
+    .admin-menu-active {
+      background: #3B82F6 !important;
+      color: white !important;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="admin-container" style="display: flex;">
+    <aside class="sidebar admin-sidebar">
+      <div class="sidebar-logo admin-logo">Golf<span>Flow</span> Admin</div>
+      <ul class="sidebar-menu">
+        <li><a href="admin-dashboard.html" class="admin-menu-active">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="7" height="7"></rect>
+              <rect x="14" y="3" width="7" height="7"></rect>
+              <rect x="14" y="14" width="7" height="7"></rect>
+              <rect x="3" y="14" width="7" height="7"></rect>
+            </svg>平台总览
+          </a></li>
+        <li><a href="admin-audit.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M9 11l3 3L22 4"></path>
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+            </svg>入驻审核
+          </a></li>
+        <li><a href="admin-disputes.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="8" x2="12" y2="12"></line>
+              <line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>争议处理
+          </a></li>
+        <li><a href="admin-settings.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path
+                d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z">
+              </path>
+            </svg>平台配置
+          </a></li>
+        <li><a href="admin-finance.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="12" y1="1" x2="12" y2="23"></line>
+              <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+            </svg>财务对账
+          </a></li>
+      </ul>
+    </aside>
+
+    <div class="main-content">
+      <div class="page-header">
+        <h1 class="page-title">平台总览</h1>
+        <span style="color: var(--text-secondary);">2026年1月20日</span>
+      </div>
+
+      <!-- 核心指标 -->
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="label">平台总GMV</div>
+          <div class="value">¥2,456,800</div>
+          <div class="trend up">↑ 23%</div>
+        </div>
+        <div class="stat-card">
+          <div class="label">昨日活跃用户</div>
+          <div class="value">12,504</div>
+          <div class="trend up">↑ 5.4%</div>
+        </div>
+        <div class="stat-card">
+          <div class="label">入驻球场/商户</div>
+          <div class="value">158</div>
+          <div class="trend">+3 待审核</div>
+        </div>
+        <div class="stat-card">
+          <div class="label">待处理争议</div>
+          <div class="value" style="color: var(--color-danger);">5</div>
+          <div class="trend down">需紧急处理</div>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 2fr 1fr; gap: 24px;">
+        <!-- 待办事项 -->
+        <div style="background: white; border-radius: 16px; padding: 24px; box-shadow: var(--shadow-sm);">
+          <h2 style="font-size: 18px; margin-bottom: 16px;">待办事项</h2>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>类型</th>
+                <th>内容</th>
+                <th>提交时间</th>
+                <th>状态</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span
+                    style="background: #E0F2FE; color: #0284C7; padding: 2px 6px; border-radius: 4px; font-size: 12px;">商户审核</span>
+                </td>
+                <td><strong>海南蓝湾高尔夫球会</strong> 申请入驻</td>
+                <td>10:30</td>
+                <td>待审核</td>
+                <td><a href="admin-audit.html" style="color: #3B82F6;">去审核</a></td>
+              </tr>
+              <tr>
+                <td><span
+                    style="background: #FEE2E2; color: #DC2626; padding: 2px 6px; border-radius: 4px; font-size: 12px;">争议投诉</span>
+                </td>
+                <td>用户 <strong>李先生</strong> 投诉 <strong>阳光高尔夫</strong>：服务态度差</td>
+                <td>09:15</td>
+                <td>待处理</td>
+                <td><a href="admin-disputes.html" style="color: #3B82F6;">查看详情</a></td>
+              </tr>
+              <tr>
+                <td><span
+                    style="background: #F0FDF4; color: #16A34A; padding: 2px 6px; border-radius: 4px; font-size: 12px;">提现审核</span>
+                </td>
+                <td><strong>深大高尔夫俱乐部</strong> 申请提现 ¥50,000</td>
+                <td>昨天</td>
+                <td>待审批</td>
+                <td><a href="admin-finance.html" style="color: #3B82F6;">去审批</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <!-- 快速入口 -->
+        <div style="background: white; border-radius: 16px; padding: 24px; box-shadow: var(--shadow-sm);">
+          <h2 style="font-size: 18px; margin-bottom: 16px;">系统状态</h2>
+          <div style="margin-bottom: 20px;">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+              <span style="color: var(--text-secondary);">服务器负载</span>
+              <span style="color: var(--color-success);">正常 (12%)</span>
+            </div>
+            <div class="progress-bar" style="background: #E2E8F0;">
+              <div class="progress-fill" style="width: 12%; background: var(--color-success);"></div>
+            </div>
+          </div>
+          <div style="margin-bottom: 20px;">
+            <div style="display: flex; justify-content: space-between; margin-bottom: 8px;">
+              <span style="color: var(--text-secondary);">API 响应时间</span>
+              <span style="color: var(--color-success);">45ms</span>
+            </div>
+            <div class="progress-bar" style="background: #E2E8F0;">
+              <div class="progress-fill" style="width: 40%; background: #3B82F6;"></div>
+            </div>
+          </div>
+          <div style="padding: 16px; background: #F8FAFC; border-radius: 8px;">
+            <div style="font-size: 12px; color: var(--text-secondary); margin-bottom: 4px;">当前版本</div>
+            <div style="font-weight: 600;">GolfFlow Platform v2.1.0</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</body>
+
+</html>

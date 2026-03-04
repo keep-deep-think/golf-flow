@@ -1,0 +1,41 @@
+{
+  "name": "golf-flow",
+  "version": "1.0.0",
+  "description": "GolfFlow 高尔夫赛事管理平台",
+  "private": true,
+  "scripts": {
+    "dev": "concurrently \"pnpm dev:api\" \"wait-on tcp:3000 && pnpm dev:admin\" \"wait-on tcp:3000 && pnpm dev:merchant\" -n \"API,ADM,MER\" -c \"blue,cyan,green\"",
+    "dev:api": "pnpm --filter @golfflow/api dev",
+    "dev:admin": "pnpm --filter @golfflow/admin-web dev",
+    "dev:merchant": "pnpm --filter @golfflow/merchant-web dev",
+    "dev:app": "pnpm --filter @golfflow/mobile-app start",
+    "build:api": "pnpm --filter @golfflow/api build",
+    "build:admin": "pnpm --filter @golfflow/admin-web build",
+    "build:merchant": "pnpm --filter @golfflow/merchant-web build",
+    "build:android": "pnpm --filter @golfflow/mobile-app build:android",
+    "build:android:t": "pnpm --filter @golfflow/ReactAppVerify build:android:t",
+    "build:clean": "pnpm --filter @golfflow/mobile-app build:clean",
+    "build:all": "pnpm -r build",
+    "typecheck": "pnpm -r typecheck",
+    "lint": "pnpm -r lint",
+    "prepare": "husky"
+  },
+  "keywords": [
+    "golf",
+    "tournament",
+    "booking",
+    "scoring"
+  ],
+  "author": "",
+  "license": "ISC",
+  "packageManager": "pnpm@10.27.0",
+  "devDependencies": {
+    "@commitlint/cli": "^20.3.1",
+    "@commitlint/config-conventional": "^20.3.1",
+    "@trivago/prettier-plugin-sort-imports": "^6.0.2",
+    "concurrently": "^9.2.1",
+    "husky": "^9.1.7",
+    "prettier": "^3.8.0",
+    "wait-on": "^9.0.3"
+  }
+}

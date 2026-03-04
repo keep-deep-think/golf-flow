@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- 背景圆形：极深靛蓝色，提供深邃底色 -->
+  <circle cx="50" cy="50" r="48" fill="#1e1b4b"/>
+  <!-- 高尔夫球：淡蓝灰色，避开纯白，确保在各种屏幕下清晰 -->
+  <circle cx="50" cy="50" r="35" fill="#e0e7ff" stroke="#818cf8" stroke-width="2"/>
+  <!-- 细节小坑 -->
+  <circle cx="42" cy="42" r="2" fill="#818cf8"/>
+  <circle cx="58" cy="48" r="2" fill="#818cf8"/>
+  <circle cx="48" cy="58" r="2" fill="#818cf8"/>
+  <!-- 旗木：银灰色 -->
+  <rect x="48" y="25" width="3" height="35" fill="#94a3b8"/>
+  <!-- 旗帜：琥珀金，与背景深蓝色形成极高对比度 -->
+  <path d="M51 25 L75 33 L51 41 Z" fill="#fbbf24"/>
+</svg>

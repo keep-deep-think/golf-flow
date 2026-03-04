@@ -1,0 +1,12 @@
+{
+  "recommendations": [
+    // ESLint - JavaScript/TypeScript代码质量检查工具
+    "dbaeumer.vscode-eslint",
+    // Prettier - 代码格式化工具
+    "esbenp.prettier-vscode",
+    // EditorConfig - 编辑器配置同步工具
+    "EditorConfig.EditorConfig",
+    // Code Spell Checker - 代码拼写检查工具
+    "streetsidesoftware.code-spell-checker"
+  ]
+}

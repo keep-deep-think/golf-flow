@@ -1,0 +1,5 @@
+packages:
+  - 'apps/*'
+  - '!apps/patrol-app'
+  - '!apps/mobile-app'
+  - 'packages/*'

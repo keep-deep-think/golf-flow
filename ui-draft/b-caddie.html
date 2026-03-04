@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>球童管理 - GolfFlow</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .role-switcher {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px;
+      background: rgba(255, 255, 255, 0.1);
+      border-radius: 8px;
+      margin-bottom: 24px;
+    }
+
+    .role-btn {
+      padding: 8px 16px;
+      border: none;
+      background: transparent;
+      color: rgba(255, 255, 255, 0.7);
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .role-btn:hover {
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .role-btn.active {
+      background: var(--color-accent);
+      color: white;
+    }
+
+    .role-btn svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    .permission-badge {
+      font-size: 10px;
+      padding: 2px 6px;
+      background: rgba(249, 115, 22, 0.2);
+      color: var(--color-accent);
+      border-radius: 4px;
+      margin-left: 8px;
+    }
+
+    .menu-hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="admin-container" style="display: flex;">
+    <aside class="sidebar">
+      <div class="sidebar-logo">Golf<span>Flow</span></div>
+
+      <div class="role-switcher">
+        <button class="role-btn active" onclick="switchRole('course')" id="role-course">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="10"></circle>
+            <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path>
+          </svg>
+          球场
+        </button>
+        <button class="role-btn" onclick="switchRole('event')" id="role-event">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+          </svg>
+          赛事
+        </button>
+      </div>
+
+      <ul class="sidebar-menu">
+        <li><a href="b-dashboard.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="7" height="7"></rect>
+              <rect x="14" y="3" width="7" height="7"></rect>
+              <rect x="14" y="14" width="7" height="7"></rect>
+              <rect x="3" y="14" width="7" height="7"></rect>
+            </svg>数据概览</a></li>
+        <li><a href="b-tournament.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+            </svg>赛事管理</a></li>
+        <li id="menu-crm"><a href="b-crm.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>会员管理
+            <span class="permission-badge">球场</span>
+          </a></li>
+        <li><a href="b-caddie.html" class="active"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+              stroke-width="2">
+              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+              <circle cx="12" cy="7" r="4"></circle>
+            </svg>球童管理</a></li>
+        <li id="menu-booking"><a href="b-booking.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+              <line x1="16" y1="2" x2="16" y2="6"></line>
+              <line x1="8" y1="2" x2="8" y2="6"></line>
+              <line x1="3" y1="10" x2="21" y2="10"></line>
+            </svg>预订管理
+            <span class="permission-badge">球场</span>
+          </a></li>
+        <li><a href="b-finance.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="12" y1="1" x2="12" y2="23"></line>
+              <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+            </svg>财务中心</a></li>
+      </ul>
+    </aside>
+
+    <div class="main-content">
+      <div class="page-header">
+        <h1 class="page-title">球童管理</h1>
+        <!-- 球场方显示添加按钮，赛事方隐藏 -->
+        <div style="display: flex; gap: 12px;" id="caddie-actions">
+          <input type="text" placeholder="搜索球童..."
+            style="padding: 8px 16px; border: 1px solid #E2E8F0; border-radius: 8px; width: 240px;">
+          <button class="btn btn-accent" id="btn-add-caddie">+ 添加球童 (招聘)</button>
+        </div>
+      </div>
+
+      <!-- 球场方全量试图 -->
+      <div id="view-course">
+        <!-- 球童统计 -->
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="label">总球童数</div>
+            <div class="value">86</div>
+          </div>
+          <div class="stat-card">
+            <div class="label">今日在岗</div>
+            <div class="value">42</div>
+            <div class="trend up">↑ 5</div>
+          </div>
+          <div class="stat-card">
+            <div class="label">平均评分</div>
+            <div class="value">4.8</div>
+            <div class="trend">⭐</div>
+          </div>
+          <div class="stat-card">
+            <div class="label">本月服务场次</div>
+            <div class="value">1,256</div>
+          </div>
+        </div>
+
+        <!-- 球童列表 -->
+        <div style="background: white; border-radius: 16px; padding: 24px; box-shadow: var(--shadow-sm);">
+          <div style="display: flex; justify-content: space-between; margin-bottom: 16px;">
+            <h2 style="font-size: 18px;">球童列表</h2>
+            <div style="display: flex; gap: 8px;">
+              <button
+                style="padding: 6px 12px; border: 1px solid #E2E8F0; border-radius: 6px; background: white; cursor: pointer;">全部</button>
+              <button
+                style="padding: 6px 12px; border: 1px solid var(--color-success); border-radius: 6px; background: #22C55E10; color: var(--color-success); cursor: pointer;">在岗</button>
+              <button
+                style="padding: 6px 12px; border: 1px solid #E2E8F0; border-radius: 6px; background: white; cursor: pointer;">休息</button>
+            </div>
+          </div>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>球童</th>
+                <th>工号</th>
+                <th>状态</th>
+                <th>今日服务</th>
+                <th>评分</th>
+                <th>本月收入</th>
+                <th>操作</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>
+                  <div style="display: flex; align-items: center; gap: 12px;">
+                    <div
+                      style="width: 36px; height: 36px; background: var(--color-primary); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: 600;">
+                      小</div>
+                    <div>
+                      <div style="font-weight: 500;">小王</div>
+                      <div style="font-size: 12px; color: var(--text-secondary);">3年经验</div>
+                    </div>
+                  </div>
+                </td>
+                <td>C001</td>
+                <td><span
+                    style="background: #22C55E20; color: #22C55E; padding: 4px 8px; border-radius: 4px; font-size: 12px;">在岗</span>
+                </td>
+                <td>3 场</td>
+                <td>⭐ 4.9</td>
+                <td>¥12,800</td>
+                <td><a href="s-caddie.html" style="color: var(--color-accent);">查看详情</a></td>
+              </tr>
+              <tr>
+                <td>
+                  <div style="display: flex; align-items: center; gap: 12px;">
+                    <div
+                      style="width: 36px; height: 36px; background: var(--color-accent); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: 600;">
+                      小</div>
+                    <div>
+                      <div style="font-weight: 500;">小李</div>
+                      <div style="font-size: 12px; color: var(--text-secondary);">5年经验</div>
+                    </div>
+                  </div>
+                </td>
+                <td>C002</td>
+                <td><span
+                    style="background: #22C55E20; color: #22C55E; padding: 4px 8px; border-radius: 4px; font-size: 12px;">在岗</span>
+                </td>
+                <td>2 场</td>
+                <td>⭐ 4.8</td>
+                <td>¥15,200</td>
+                <td><a href="#" style="color: var(--color-accent);">查看详情</a></td>
+              </tr>
+              <tr>
+                <td>
+                  <div style="display: flex; align-items: center; gap: 12px;">
+                    <div
+                      style="width: 36px; height: 36px; background: #6366F1; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: 600;">
+                      小</div>
+                    <div>
+                      <div style="font-weight: 500;">小张</div>
+                      <div style="font-size: 12px; color: var(--text-secondary);">2年经验</div>
+                    </div>
+                  </div>
+                </td>
+                <td>C003</td>
+                <td><span
+                    style="background: #9CA3AF20; color: #9CA3AF; padding: 4px 8px; border-radius: 4px; font-size: 12px;">休息</span>
+                </td>
+                <td>0 场</td>
+                <td>⭐ 4.7</td>
+                <td>¥8,600</td>
+                <td><a href="#" style="color: var(--color-accent);">查看详情</a></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- 赛事方精简视图（派单） -->
+      <div id="view-event" style="display: none;">
+        <div
+          style="background: #F8FAFC; border-left: 4px solid var(--color-accent); padding: 16px; margin-bottom: 24px; border-radius: 4px;">
+          <h3 style="font-size: 16px; margin-bottom: 4px;">🎯 赛事服务预约</h3>
+          <p style="color: var(--text-secondary); font-size: 14px;">您可以为即将开始的比赛预约球童服务。请提前24小时提交需求。</p>
+        </div>
+
+        <div style="background: white; border-radius: 16px; padding: 24px; box-shadow: var(--shadow-sm);">
+          <h2 style="font-size: 18px; margin-bottom: 24px;">申请球童服务</h2>
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; max-width: 800px;">
+            <div>
+              <label style="display: block; margin-bottom: 8px; font-weight: 500;">选择赛事</label>
+              <select style="width: 100%; padding: 10px; border: 1px solid #E2E8F0; border-radius: 8px;">
+                <option>2026 新年邀请赛 (1月25日)</option>
+                <option>商会月赛 (2月1日)</option>
+              </select>
+            </div>
+            <div>
+              <label style="display: block; margin-bottom: 8px; font-weight: 500;">所需球童人数</label>
+              <input type="number" placeholder="输入人数"
+                style="width: 100%; padding: 10px; border: 1px solid #E2E8F0; border-radius: 8px;" value="10">
+            </div>
+            <div>
+              <label style="display: block; margin-bottom: 8px; font-weight: 500;">特殊要求</label>
+              <textarea placeholder="例如：需要懂英语的球童、需要经验丰富者等"
+                style="width: 100%; padding: 10px; border: 1px solid #E2E8F0; border-radius: 8px; height: 100px;"></textarea>
+            </div>
+          </div>
+          <div style="margin-top: 24px;">
+            <button class="btn btn-accent">提交预约申请</button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    function switchRole(role) {
+      document.getElementById('role-course').classList.toggle('active', role === 'course');
+      document.getElementById('role-event').classList.toggle('active', role === 'event');
+      document.getElementById('menu-crm').classList.toggle('menu-hidden', role === 'event');
+      document.getElementById('menu-booking').classList.toggle('menu-hidden', role === 'event');
+
+      // 切换视图
+      document.getElementById('view-course').style.display = role === 'course' ? 'block' : 'none';
+      document.getElementById('view-event').style.display = role === 'event' ? 'block' : 'none';
+
+      // 切换头部按钮
+      document.querySelector('#caddie-actions').style.display = role === 'course' ? 'flex' : 'none';
+    }
+  </script>
+</body>
+
+</html>

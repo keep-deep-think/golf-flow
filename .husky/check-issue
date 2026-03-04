@@ -1,0 +1,13 @@
+#!/bin/bash
+# 读取公共常量配置参数 ACCESS_TOKEN + PROJECT_PATHS
+SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+source "$SCRIPT_DIR/config.sh"
+
+export FILE_NAME=$(basename "$0")
+export ISSUE_IDS="$1"
+
+# echo "本地 $FILE_NAME 脚本传递参数: ISSUE_IDS=$ISSUE_IDS PROJECT_PATHS_STR=$PROJECT_PATHS_STR"
+
+curl -sSL -H "PRIVATE-TOKEN:$ACCESS_TOKEN" \
+  "https://git.shukeyun.com/api/v4/projects/650/repository/files/common-tools%2F.husky%2F$FILE_NAME/raw?ref=frontend-common" |
+  bash

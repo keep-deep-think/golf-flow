@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>争议处理 - GolfFlow Admin</title>
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .admin-sidebar {
+      background: #1E293B;
+    }
+
+    .admin-logo span {
+      color: #3B82F6;
+    }
+
+    .admin-menu-active {
+      background: #3B82F6 !important;
+      color: white !important;
+    }
+  </style>
+</head>
+
+<body>
+  <div class="admin-container" style="display: flex;">
+    <aside class="sidebar admin-sidebar">
+      <div class="sidebar-logo admin-logo">Golf<span>Flow</span> Admin</div>
+      <ul class="sidebar-menu">
+        <li><a href="admin-dashboard.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="3" y="3" width="7" height="7"></rect>
+              <rect x="14" y="3" width="7" height="7"></rect>
+              <rect x="14" y="14" width="7" height="7"></rect>
+              <rect x="3" y="14" width="7" height="7"></rect>
+            </svg>平台总览
+          </a></li>
+        <li><a href="admin-audit.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M9 11l3 3L22 4"></path>
+              <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
+            </svg>入驻审核
+          </a></li>
+        <li><a href="admin-disputes.html" class="admin-menu-active">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="12" y1="8" x2="12" y2="12"></line>
+              <line x1="12" y1="16" x2="12.01" y2="16"></line>
+            </svg>争议处理
+          </a></li>
+        <li><a href="admin-settings.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="12" cy="12" r="3"></circle>
+              <path
+                d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z">
+              </path>
+            </svg>平台配置
+          </a></li>
+        <li><a href="admin-finance.html">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <line x1="12" y1="1" x2="12" y2="23"></line>
+              <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"></path>
+            </svg>财务对账
+          </a></li>
+      </ul>
+    </aside>
+
+    <div class="main-content">
+      <div class="page-header">
+        <h1 class="page-title">争议处理</h1>
+      </div>
+
+      <div style="background: white; border-radius: 16px; padding: 24px; box-shadow: var(--shadow-sm);">
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>编号</th>
+              <th>投诉人</th>
+              <th>被投诉方</th>
+              <th>事由</th>
+              <th>时间</th>
+              <th>状态</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>#2026012001</td>
+              <td>李先生 (用户)</td>
+              <td>阳光高尔夫 (球场)</td>
+              <td>服务态度差，强制消费</td>
+              <td>2026-01-20 09:15</td>
+              <td><span
+                  style="background: #FEE2E2; color: #DC2626; padding: 4px 8px; border-radius: 4px; font-size: 12px;">待处理</span>
+              </td>
+              <td>
+                <button class="btn btn-primary"
+                  style="padding: 4px 12px; font-size: 12px; background: #3B82F6;">介入</button>
+              </td>
+            </tr>
+            <tr>
+              <td>#2026011905</td>
+              <td>王女士 (用户)</td>
+              <td>精英赛事 (赛事方)</td>
+              <td>比赛成绩记录错误</td>
+              <td>2026-01-19 14:00</td>
+              <td><span
+                  style="background: #FEF3C7; color: #D97706; padding: 4px 8px; border-radius: 4px; font-size: 12px;">处理中</span>
+              </td>
+              <td>
+                <button class="btn"
+                  style="padding: 4px 12px; font-size: 12px; background: #F8FAFC; border: 1px solid #E2E8F0;">查看进度</button>
+              </td>
+            </tr>
+            <tr>
+              <td>#2026011802</td>
+              <td>陈教练 (用户)</td>
+              <td>深大高尔夫 (球场)</td>
+              <td>场地设施损坏导致受伤</td>
+              <td>2026-01-18 11:20</td>
+              <td><span
+                  style="background: #F0FDF4; color: #16A34A; padding: 4px 8px; border-radius: 4px; font-size: 12px;">已结案</span>
+              </td>
+              <td>
+                <button class="btn"
+                  style="padding: 4px 12px; font-size: 12px; background: #F8FAFC; border: 1px solid #E2E8F0;">查看详情</button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</body>
+
+</html>
